@@ -44,7 +44,7 @@
     // since last visit
     const last = ls.get("icon-last-visit", 0), now = Date.now();
     const hrs = (t) => { const n = parseFloat(t); return /రోజు/.test(t) ? n * 24 : /గం/.test(t) ? n : 0; };
-    const fresh = last ? D.shorts.filter((s) => now - hrs(s.time) * 3.6e6 > last).length + D.live.incoming.length : 0;
+    const fresh = last ? D.shorts.filter((s) => now - hrs(s.time) * 3.6e6 > last).length + (D.live ? D.live.incoming.length : 0) : 0;
     $(".ticker").insertAdjacentHTML("afterend", `<div class="since"><div class="wrap">${last
       ? `🔔 మీరు చివరిసారి వచ్చినప్పటి నుంచి <b>${fresh}</b> కొత్త అప్‌డేట్లు`
       : "👋 ఐకాన్ తెలుగుకు స్వాగతం — ⭐ మై ఐకాన్‌లో మీ జిల్లా, ఆసక్తులు ఎంచుకోండి"}<button type="button" aria-label="మూసివేయి">×</button></div></div>`);
@@ -55,17 +55,18 @@
     $("#lead .meta").insertAdjacentHTML("afterend", `<div class="sh-tools">${listenBtn(D.lead.title + ". " + D.lead.dek)}</div>`);
 
     // live hub + for-you, after the top grid
-    const L = D.live;
+    const L = D.live || { title: "", entries: [], incoming: [] };
+    const liveCard = D.live ? `<div class="card"><div class="live-head"><span class="live-badge">లైవ్</span><h2>${L.url ? `<a href="${esc(L.url)}">${esc(L.title)}</a>` : esc(L.title)}</h2></div>
+          <ol id="liveList">${L.entries.slice().reverse().map((x) => `<li><time>${esc(x.t)}</time>${esc(x.text)}</li>`).join("")}</ol></div>` : "";
     $("main.wrap").insertAdjacentHTML("afterend", `
-      <section class="sec" id="live"><div class="wrap live">
-        <div class="card"><div class="live-head"><span class="live-badge">లైవ్</span><h2>${esc(L.title)}</h2></div>
-          <ol id="liveList">${L.entries.slice().reverse().map((x) => `<li><time>${x.t}</time>${esc(x.text)}</li>`).join("")}</ol></div>
+      <section class="sec" id="live"><div class="wrap live${D.live ? "" : " solo"}">
+        ${liveCard}
         <div class="card for-you"><p class="eyebrow">మీ కోసం</p><div class="chips" id="fyChips"></div><div class="side-list" id="fyList"></div></div>
       </div></section>
-      <section class="sec alt" id="reels"><div class="wrap">
+      ${D.reels.length ? "" : "<!--"}<section class="sec alt" id="reels"><div class="wrap">
         <div class="sec-head"><h2>రీల్స్</h2><a href="#">అన్నీ →</a></div>
-        <div class="reels">${D.reels.map((r) => `<a href="#" class="reel ${r.c}"><b>${esc(r.title)}</b><span>${r.len}</span></a>`).join("")}</div>
-      </div></section>`);
+        <div class="reels">${D.reels.map((r) => `<a href="${esc(r.url || "#")}" class="reel ${r.c}"${r.img ? ` style="background-image:linear-gradient(transparent 40%,rgba(0,0,0,.8)),url('${esc(r.img)}');background-size:cover;background-position:center"` : ""}><b>${esc(r.title)}</b><span>${esc(r.len)}</span></a>`).join("")}</div>
+      </div></section>${D.reels.length ? "" : "-->"}`);
     let i = 0;
     const tick = setInterval(() => {
       if (i >= L.incoming.length) return clearInterval(tick);
@@ -84,7 +85,7 @@
       : '<button type="button" class="pill on" id="fyEdit">⭐ మీ జిల్లా, ఆసక్తులు ఎంచుకోండి</button>';
     $("#fyEdit").onclick = openPrefs;
     const list = D.shorts.slice().sort((a, b) => score(b) - score(a)).slice(0, 4);
-    $("#fyList").innerHTML = list.map((s) => `<a class="row" href="#"><div class="thumb ${s.c}"></div><div><p class="eyebrow">${esc(s.cat)} · ${esc(s.district)}</p><h3>${esc(s.title)}</h3><div class="meta">${esc(s.time)}</div></div></a>`).join("");
+    $("#fyList").innerHTML = list.map((s) => `<a class="row" href="${esc(s.url || "#")}"><div class="thumb ${s.c}"${s.img ? ` style="background-image:url('${esc(s.img)}')"` : ""}></div><div><p class="eyebrow">${esc(s.cat)} · ${esc(s.district)}</p><h3>${esc(s.title)}</h3><div class="meta">${esc(s.time)}</div></div></a>`).join("");
   }
 
   function buildModal() {

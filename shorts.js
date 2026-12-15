@@ -23,22 +23,22 @@
   function render(cat) {
     current = cat;
     if (cat === "🎬 రీల్స్") {
-      feed.innerHTML = window.DEMO.reels.map((r) => `<div class="sh-reel"><a href="#" class="reel ${r.c}"><b>${esc(r.title)}</b><span>${r.len} · ఐకాన్ రీల్స్</span></a></div>`).join("");
+      feed.innerHTML = window.DEMO.reels.map((r) => `<div class="sh-reel"><a href="${esc(r.url || "#")}" class="reel ${r.c}"${r.img ? ` style="background-image:linear-gradient(transparent 40%,rgba(0,0,0,.8)),url('${esc(r.img)}');background-size:cover;background-position:center"` : ""}><b>${esc(r.title)}</b><span>${r.len} · ఐకాన్ రీల్స్</span></a></div>`).join("");
       feed.scrollTop = 0; return;
     }
     const list = (cat === "అన్నీ" ? S.slice() : S.filter((s) => s.cat === cat)).sort((a, b) => I.score(b) - I.score(a));
     feed.innerHTML = list.map((s, i) => `<article class="sh-card"><div class="sh-in">
-      <div class="thumb ${s.c}"><span class="tag">${esc(s.cat)}</span>${s.video ? '<span class="play"></span>' : ""}<span class="sh-count">${i + 1}/${list.length}</span></div>
+      <div class="thumb ${s.c}"${s.img ? ` style="background-image:url('${esc(s.img)}')"` : ""}><span class="tag">${esc(s.cat)}</span>${s.video ? '<span class="play"></span>' : ""}<span class="sh-count">${i + 1}/${list.length}</span></div>
       <div class="sh-body"><h2>${esc(s.title)}</h2>${s.r ? `<div class="stars"><i>${"★".repeat(Math.round(s.r))}${"☆".repeat(5 - Math.round(s.r))}</i><span>${s.r}/5</span></div>` : ""}
       <p>${esc(s.sum)}</p>
-      <div class="sh-foot"><span>${esc(s.district)} · ${esc(s.time)}</span>${I.listenBtn(s.title + ". " + s.sum)}<button type="button" data-share="${i}">షేర్</button><a href="#">${s.video ? "వీడియో చూడండి" : "పూర్తి కథనం"} →</a></div></div></div>
+      <div class="sh-foot"><span>${esc(s.district)} · ${esc(s.time)}</span>${I.listenBtn(s.title + ". " + s.sum)}<button type="button" data-share="${i}">షేర్</button><a href="${esc(s.url || "#")}">${s.video ? "వీడియో చూడండి" : "పూర్తి కథనం"} →</a></div></div></div>
       ${i === 0 && list.length > 1 ? '<div class="sh-hint">↑ తదుపరి వార్త కోసం పైకి స్వైప్ చేయండి</div>' : ""}</article>`).join("");
     feed.scrollTop = 0;
     feed.onclick = (e) => {
       const b = e.target.closest("[data-share]"); if (!b) return;
-      const s = list[b.dataset.share], data = { title: s.title, text: s.sum, url: location.href };
+      const s = list[b.dataset.share], url = s.url ? new URL(s.url, location.href).href : location.href, data = { title: s.title, text: s.sum, url };
       if (navigator.share) navigator.share(data).catch(() => {});
-      else navigator.clipboard?.writeText(`${s.title}\n${location.href}`).then(() => { b.textContent = "కాపీ అయింది"; });
+      else navigator.clipboard?.writeText(`${s.title}\n${url}`).then(() => { b.textContent = "కాపీ అయింది"; });
     };
   }
 

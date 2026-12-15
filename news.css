@@ -105,3 +105,11 @@ h1, h2, h3 { letter-spacing: -0.01em; margin: 0; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .foot a:hover { color: var(--gold); }
 .foot .copy { grid-column: 1 / -1; border-top: 1px solid #2a2d33; padding-top: 14px; font-size: 12.5px; }
+
+/* Real photos from Icon Studio */
+.thumb[style] { background-size: cover; background-position: center; }
+.thumb[style]::after { display: none; }
+/* Sections with no stories yet stay hidden */
+.sec:has(.grid4:empty):not(:has(.most li)) { display: none; }
+.side-list:empty { display: none; }
+.live.solo { grid-template-columns: 1fr; }
