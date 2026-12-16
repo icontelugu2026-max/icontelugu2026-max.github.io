@@ -60,6 +60,17 @@
     </div></div>`;
   document.body.append(chrome);
   const bar = chrome.querySelector(".m-bar"), sheet = chrome.querySelector(".m-sheet");
+  // Keep the menu on screen whenever Shorts is open, however it was opened (inline !important beats any stylesheet).
+  const phone = matchMedia("(max-width: 720px)");
+  const pinMenu = () => {
+    const on = document.body.classList.contains("shorts-mode") && phone.matches;
+    if (on) chrome.style.setProperty("display", "block", "important"); else chrome.style.removeProperty("display");
+    const sh = document.getElementById("shorts");
+    if (sh) { if (on) sh.style.setProperty("bottom", "calc(62px + env(safe-area-inset-bottom))", "important"); else sh.style.removeProperty("bottom"); }
+    if (on) bar.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.go === "shorts"));
+  };
+  new MutationObserver(pinMenu).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  phone.addEventListener?.("change", pinMenu);
   const setBar = (go) => bar.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.go === go));
   const openSheet = (open) => { sheet.hidden = !open; document.body.classList.toggle("m-locked", open); };
   chrome.querySelector(".m-theme2").onclick = () => { toggleTheme(); openSheet(false); };
@@ -174,5 +185,5 @@
   if (h === "#shorts") { history.replaceState(null, "", location.pathname); openShorts(); }
   else if (h === "#me") { history.replaceState(null, "", location.pathname); setTimeout(() => window.Icon?.openPrefs?.(), 50); }
   else if (h.startsWith("#cat=")) { history.replaceState(null, "", location.pathname); const c = h.slice(5); pick(c); setBar(c === "వీడియోలు" ? "వీడియోలు" : "home"); }
-  paintTheme();
+  paintTheme(); pinMenu();
 })();
