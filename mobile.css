@@ -1,0 +1,88 @@
+/* Phone layout (mobile.js). Desktop is untouched. */
+#m-home { display: none; }
+@media (max-width: 720px) {
+  body:not(.shorts-mode) > :not(#m-home):not(#shorts):not(script):not(.modal) { display: none !important; }
+  body:not(.shorts-mode) #m-home { display: block; }
+  #m-home { --m-bg: #fff; --m-ink: #15110f; --m-sub: #6d625d; --m-line: #eee6e2; --m-chip: #f5efec; background: var(--m-bg); color: var(--m-ink); min-height: 100svh; }
+  [data-theme="dark"] #m-home { --m-bg: #0f0b0b; --m-ink: #f3ece8; --m-sub: #a99d98; --m-line: #2a2221; --m-chip: #1d1716; }
+  #m-home a { color: inherit; text-decoration: none; }
+
+  .m-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    background: var(--m-bg); border-bottom: 1px solid var(--m-line); }
+  .m-logo { margin-right: auto; display: flex; } .m-logo img { height: 38px; width: auto; }
+  .m-logo .dark, [data-theme="dark"] .m-logo .light { display: none; } [data-theme="dark"] .m-logo .dark { display: block; }
+  .m-btn { border: 0; border-radius: 999px; padding: 8px 12px; font: 600 14px/1 "Anek Telugu", sans-serif; background: var(--m-chip); color: var(--m-ink); }
+  .m-shorts { background: #c1121f; color: #fff; }
+
+  .m-tabs { position: sticky; top: 59px; z-index: 4; display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; background: var(--m-bg);
+    border-bottom: 1px solid var(--m-line); scrollbar-width: none; } .m-tabs::-webkit-scrollbar { display: none; }
+  .m-tabs button { flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font: 600 15px/1.2 "Anek Telugu", sans-serif; background: var(--m-chip); color: var(--m-ink); }
+  .m-tabs button.on { background: var(--m-ink); color: var(--m-bg); }
+
+  .m-brk { display: flex; gap: 10px; align-items: center; margin: 12px 14px 0; padding: 10px 12px; border-radius: 10px; background: #c1121f; color: #fff !important; }
+  .m-brk b { flex: none; font-size: 13px; padding: 2px 8px; border-radius: 6px; background: #fff; color: #c1121f; }
+  .m-brk span { font-weight: 600; font-size: 15px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+  .m-feed { padding: 4px 14px 24px; }
+  .m-lead { display: block; padding: 14px 0 16px; border-bottom: 1px solid var(--m-line); }
+  .m-lead-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+  .m-lead h1 { margin: 4px 0 6px; font-size: 23px; line-height: 1.35; font-weight: 800; }
+  .m-lead p { margin: 0; color: var(--m-sub); font-size: 15.5px; line-height: 1.55; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .m-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--m-line); }
+  .m-row > div { flex: 1; min-width: 0; }
+  .m-row h2 { margin: 0 0 6px; font-size: 17px; line-height: 1.4; font-weight: 700; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .m-thumb { flex: none; width: 96px; height: 72px; border-radius: 10px; object-fit: cover; }
+  .m-ph { display: grid; place-items: center; }
+  .m-ph img { width: 34%; opacity: .9; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+  .m-lead-img.m-ph img { width: 18%; }
+  .m-ph.c-pol { background: linear-gradient(135deg, #7a0b16, #2a0509); } .m-ph.c-cin { background: linear-gradient(135deg, #8a5a00, #2b1a00); }
+  .m-ph.c-nri { background: linear-gradient(135deg, #0d3b7a, #06152b); } .m-ph.c-spo, .m-ph.c-biz { background: linear-gradient(135deg, #0b6b3a, #04241a); }
+  .m-ph.c-vid { background: linear-gradient(135deg, #3a0b6b, #12041f); }
+  .m-meta { font-size: 13px; color: var(--m-sub); } .m-cat { color: #c1121f; font-weight: 700; } [data-theme="dark"] .m-cat { color: #ff5a64; }
+  .m-live { color: #c1121f; }
+  .m-empty { padding: 40px 0; text-align: center; color: var(--m-sub); }
+  .m-foot { padding: 18px 14px 30px; font-size: 13px; color: var(--m-sub); text-align: center; border-top: 1px solid var(--m-line); }
+  .m-foot a { color: #c1121f !important; }
+}
+
+/* Desktop tidy: drop the "since your last visit" strip */
+.since { display: none !important; }
+
+/* Bottom menu bar + menu sheet (phones) */
+@media (max-width: 720px) {
+  #m-home { padding-bottom: 70px; }
+  .m-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--m-bg); border-top: 1px solid var(--m-line);
+    box-shadow: 0 -6px 20px rgba(0,0,0,.06); }
+  .m-bar button { display: grid; justify-items: center; gap: 2px; border: 0; background: none; padding: 4px 0; color: var(--m-sub);
+    font: 600 11.5px/1.2 "Anek Telugu", sans-serif; }
+  .m-bar i { font-style: normal; font-size: 20px; line-height: 1; filter: grayscale(1); opacity: .75; }
+  .m-bar button.on { color: #c1121f; } .m-bar button.on i { filter: none; opacity: 1; }
+  [data-theme="dark"] .m-bar button.on { color: #ff5a64; }
+  .m-bar button[data-go="shorts"] i { filter: none; opacity: 1; }
+  .m-sheet { position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; }
+  .m-sheet[hidden] { display: none; }
+  .m-sheet-in { width: 100%; max-height: 80svh; overflow: auto; background: var(--m-bg); color: var(--m-ink); border-radius: 18px 18px 0 0;
+    padding: 10px 16px 90px; animation: mUp .22s ease; }
+  @keyframes mUp { from { transform: translateY(40px); opacity: 0; } }
+  .m-grab { width: 44px; height: 5px; border-radius: 9px; background: var(--m-line); margin: 0 auto 8px; }
+  .m-sheet h3 { margin: 14px 0 8px; font-size: 14px; color: var(--m-sub); }
+  .m-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .m-grid button, .m-links a, .m-links button { border: 0; border-radius: 12px; padding: 14px 12px; text-align: left;
+    font: 700 16px/1.2 "Anek Telugu", sans-serif; background: var(--m-chip); color: var(--m-ink); }
+  .m-links { display: grid; gap: 8px; }
+}
+
+/* Line icons (Lucide) */
+@media (max-width: 720px) {
+  .m-bar i { filter: none; opacity: 1; display: grid; place-items: center; height: 24px; }
+  .m-bar svg { width: 23px; height: 23px; stroke-width: 1.9; }
+  .m-bar button.on svg { stroke-width: 2.4; }
+  .m-bar button.on[data-go="home"] svg path:last-child, .m-bar button.on[data-go="me"] svg path, .m-bar button.on[data-go="వీడియోలు"] svg circle { fill: currentColor; fill-opacity: .15; }
+  .m-bar button[data-go="shorts"] { color: #c1121f; } [data-theme="dark"] .m-bar button[data-go="shorts"] { color: #ff5a64; }
+  .m-bar button[data-go="shorts"] svg { fill: currentColor; }
+  .m-theme { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; }
+  .m-theme svg { width: 20px; height: 20px; }
+  .m-links a, .m-links button { display: flex; align-items: center; gap: 12px; }
+  .m-links svg { width: 22px; height: 22px; flex: none; color: #c1121f; }
+}
