@@ -55,5 +55,5 @@
   toShorts.onclick = () => setMode(true);
 
   render("అన్నీ");
-  setMode(store.get() === "shorts");  // phones open the simple news page; shorts only when chosen
+  setMode(false);  // always open the news page; shorts only when tapped
 })();
